@@ -44,7 +44,7 @@ img { max-width: 100%; display: block; }
   border-right: 1px solid rgba(236,231,214,.07);
 }
 .brand { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
-.role { color: var(--accent); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 8px 0 40px; }
+.role { color: var(--accent); font-size: 1.5rem; font-weight: 600; line-height: 1.15; margin: 8px 0 40px; }
 
 .side-nav { display: flex; flex-direction: column; gap: 4px; }
 .side-nav a {
@@ -221,9 +221,7 @@ img.missing { visibility: hidden; }
 
 footer { text-align: center; padding: 40px; color: var(--muted); font-size: .85rem; }
 
-/* ---------- Animations d'apparition ---------- */
-[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-[data-reveal].visible { opacity: 1; transform: none; }
+/* ---------- Cartes : effets de survol ---------- */
 .card[data-reveal].visible { transition: opacity .7s ease, transform .25s ease, box-shadow .25s; }
 .card[data-reveal].visible:hover { transform: translateY(-6px); }
 
@@ -402,7 +400,6 @@ body.sketch #art h2 { font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  [data-reveal] { opacity: 1; transform: none; }
 }
 
 /* ---------- Dessin & conception : chapitres (texte + série d'images) ---------- */
