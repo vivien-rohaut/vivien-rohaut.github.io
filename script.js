@@ -4,29 +4,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1. Apparition des éléments au scroll (avec léger décalage entre voisins) */
-  const revealItems = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          // Une fois apparu, on retire le décalage pour que les effets de survol soient immédiats
-          setTimeout(() => { entry.target.style.transitionDelay = ""; }, 1200);
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealItems.forEach((el) => {
-      const siblings = [...el.parentElement.querySelectorAll(":scope > [data-reveal]")];
-      el.style.transitionDelay = `${siblings.indexOf(el) * 90}ms`;
-      revealObserver.observe(el);
-    });
-  } else {
-    revealItems.forEach((el) => el.classList.add("visible"));
-  }
-
   /* 2. Barre de progression de lecture */
   const progress = document.querySelector(".progress");
   if (progress) {
@@ -307,37 +284,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* 8. Changement de direction artistique : thème « carnet de croquis » dans la section Art 2D */
-  const artSection = document.getElementById("art");
-  if (artSection && "IntersectionObserver" in window) {
-    const themeObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        document.body.classList.toggle("sketch", entry.isIntersecting);
-      });
-    }, { rootMargin: "-40% 0px -40% 0px" });
-    themeObserver.observe(artSection);
-  }
-  /* 9. Lucioles en arrière-plan (décor, désactivées si l'utilisateur limite les animations) */
-  if (!reduceMotion) {
-    const layer = document.createElement("div");
-    layer.className = "fireflies";
-    layer.setAttribute("aria-hidden", "true");
-    const total = window.innerWidth < 700 ? 8 : 16;
-    for (let i = 0; i < total; i++) {
-      const fly = document.createElement("span");
-      fly.className = "firefly" + (Math.random() < 0.3 ? " warm" : "");
-      fly.style.left = `${Math.random() * 100}%`;
-      fly.style.top = `${15 + Math.random() * 80}%`;
-      fly.style.setProperty("--s", `${2 + Math.random() * 3}px`);
-      fly.style.setProperty("--d", `${10 + Math.random() * 10}s`);
-      fly.style.setProperty("--delay", `${-Math.random() * 15}s`);
-      fly.style.setProperty("--dx", `${-50 + Math.random() * 100}px`);
-      fly.style.setProperty("--dy", `${-70 + Math.random() * 60}px`);
-      layer.appendChild(fly);
-    }
-    document.body.appendChild(layer);
-  }
-  /* 10. Bouton « retour en haut » (créé ici pour fonctionner sur toutes les pages) */
+  /* 8. Titres de section façon « lettres découpées » (collage zine) */
+  document.querySelectorAll(".content section > h2").forEach((title) => {
+    const text = title.textContent.trim();
+    title.setAttribute("aria-label", text);
+    title.textContent = "";
+    let n = 0;
+    [...text].forEach((ch) => {
+      const span = document.createElement("span");
+      span.setAttribute("aria-hidden", "true");
+      if (ch === " ") {
+        span.className = "cut-space";
+      } else {
+        span.className = `cut cut-${n % 5}`;
+        span.textContent = ch;
+        n++;
+      }
+      title.appendChild(span);
+    });
+  });
+
+  /* 9. Bouton « retour en haut » (créé ici pour fonctionner sur toutes les pages) */
   const topBtn = document.createElement("button");
   topBtn.type = "button";
   topBtn.className = "to-top";
