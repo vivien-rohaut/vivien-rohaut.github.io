@@ -304,6 +304,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  /* 8b. Dessins décoratifs en PNG transparent, posés derrière le contenu d'une section.
+        Pour en ajouter : copie ton PNG dans un dossier (ex. images/deco/) et ajoute une ligne ci-dessous.
+        - section : id de la section (accueil, projets, art, cv, apropos, contact)
+        - src     : chemin du PNG
+        - top / bottom / left / right : position dans la section (px ou %). Ex. top: "10%", right: "-40px"
+        - width   : largeur en px (la hauteur suit)
+        - rotate  : inclinaison en degrés
+        - opacity : de 0 à 1
+        - print   : true pour un rendu « imprimé » (fond fondu avec le papier, noir et blanc adouci)
+        - mobile  : false pour le cacher sur téléphone */
+  const DECOS = [
+    // { section: "accueil", src: "images/deco/ciseaux.png", top: "6%", right: "2%", width: 200, rotate: -12, opacity: 1, print: false, mobile: true },
+    // { section: "projets", src: "images/deco/oeil.png", top: "-40px", left: "-60px", width: 160, rotate: 8, opacity: .9, print: true, mobile: false },
+  ];
+  DECOS.forEach((d) => {
+    const host = document.getElementById(d.section);
+    if (!host) return;
+    const img = document.createElement("img");
+    img.className = "deco" + (d.print ? " print" : "") + (d.mobile === false ? " no-mobile" : "");
+    img.src = d.src;
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.style.width = `${d.width || 160}px`;
+    img.style.opacity = d.opacity ?? 1;
+    img.style.setProperty("--rot", `${d.rotate || 0}deg`);
+    ["top", "bottom", "left", "right"].forEach((side) => { if (d[side] !== undefined) img.style[side] = d[side]; });
+    img.addEventListener("error", () => img.remove());
+    host.appendChild(img);
+  });
+
   /* 9. Bouton « retour en haut » (créé ici pour fonctionner sur toutes les pages) */
   const topBtn = document.createElement("button");
   topBtn.type = "button";
